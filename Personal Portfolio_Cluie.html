@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<!-- saved from url=(0059)file:///C:/Program%20Files/Notepad++/HTMLL.html#performance -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Personal Portfolio</title>
+
+<style>
+
+/* GENERAL DESIGN */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f5f0e8;
+    color: #46382f;
+    text-align: center;
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* HOME PAGE */
+
+.home-container {
+    max-width: 900px;
+    margin: auto;
+    padding: 50px 20px;
+}
+
+.profile {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid #b89b7b;
+    margin: 20px auto;
+}
+
+h1 {
+    color: #46382f;
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+h2 {
+    color: #9b8068;
+    letter-spacing: 3px;
+}
+
+h3 {
+    color: #9b8068;
+    letter-spacing: 3px;
+}
+
+p {
+    color: #6d6259;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.introduction {
+    max-width: 500px;
+    margin: 20px auto;
+}
+
+.explore {
+    margin-top: 40px;
+}
+
+
+/* NAVIGATION */
+
+.navigation {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    max-width: 650px;
+    margin: 30px auto;
+}
+
+.nav-button {
+    display: block;
+    background-color: #806c59;
+    color: white;
+    padding: 20px;
+    text-decoration: none;
+    border-radius: 12px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.nav-button:hover {
+    background-color: #5d4b3c;
+    transform: translateY(-5px);
+}
+
+
+/* CONTENT PAGE */
+
+header {
+    padding: 35px 20px;
+}
+
+.container {
+    max-width: 1100px;
+    padding: 20px;
+    margin: auto;
+}
+
+
+/* ADD ACTIVITY BUTTON */
+
+.add-button {
+    background-color: #806c59;
+    color: white;
+    padding: 14px 30px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.add-button:hover {
+    background-color: #5d4b3c;
+}
+
+
+/* ACTIVITY FORM */
+
+.activity-form {
+    background-color: #e7d9c8;
+    padding: 30px;
+    max-width: 550px;
+    margin: 20px auto 40px;
+    border-radius: 15px;
+    text-align: left;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.activity-form h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.activity-form label {
+    display: block;
+    margin: 15px 0 8px;
+    font-weight: bold;
+}
+
+.activity-form input,
+.activity-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #b89b7b;
+    border-radius: 8px;
+    background-color: #fffaf4;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+}
+
+.activity-form textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.form-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.save-button,
+.cancel-button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.save-button {
+    background-color: #806c59;
+}
+
+.cancel-button {
+    background-color: #a58c77;
+}
+
+.save-button:hover,
+.cancel-button:hover {
+    opacity: 0.8;
+}
+
+
+/* ACTIVITY CARDS */
+
+.activity-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin: 30px 0;
+}
+
+.activity-card {
+    background-color: #e7d9c8;
+    border-radius: 15px;
+    overflow: hidden;
+    padding-bottom: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.activity-card:hover {
+    transform: translateY(-5px);
+}
+
+.activity-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    background-color: #d5c3ae;
+}
+
+.no-image {
+    height: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #d5c3ae;
+    color: #6d6259;
+}
+
+.activity-card h2 {
+    color: #46382f;
+    font-size: 21px;
+    letter-spacing: 1px;
+    padding: 0 15px;
+    overflow-wrap: anywhere;
+}
+
+.activity-card p {
+    padding: 0 15px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.view-button {
+    display: inline-block;
+    background-color: #806c59;
+    color: white;
+    padding: 11px 25px;
+    border-radius: 25px;
+    text-decoration: none;
+    margin: 10px 5px;
+}
+
+.view-button:hover {
+    background-color: #5d4b3c;
+}
+
+.delete-button {
+    background-color: #a34f42;
+    color: white;
+    padding: 11px 20px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    margin: 10px 5px;
+}
+
+.delete-button:hover {
+    background-color: #80382e;
+}
+
+
+/* EMPTY MESSAGE */
+
+.empty-message {
+    margin: 40px auto;
+    color: #9b8068;
+}
+
+
+/* BACK BUTTON */
+
+.back-button {
+    display: inline-block;
+    margin: 30px auto;
+    padding: 13px 30px;
+    background-color: #806c59;
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
+}
+
+.back-button:hover {
+    background-color: #5d4b3c;
+}
+
+
+/* FOOTER */
+
+footer {
+    padding: 25px 10px;
+    color: #9b8068;
+    font-size: 13px;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 800px) {
+
+    .activity-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .navigation {
+        grid-template-columns: 1fr;
+    }
+
+    .activity-grid {
+        grid-template-columns: 1fr;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    .profile {
+        width: 160px;
+        height: 160px;
+    }
+
+    .activity-form {
+        padding: 20px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+
+<!-- ================================= -->
+<!-- HOME PAGE -->
+<!-- ================================= -->
+
+<section id="home" class="page hidden">
+
+    <div class="home-container">
+
+        <h3>MY PERSONAL PORTFOLIO</h3>
+
+        <!-- PROFILE PICTURE -->
+        <img src="./Personal Portfolio_Cluie_files/pic.gallery.jpg" class="profile" alt="My Profile Picture">
+
+        <!-- YOUR NAME -->
+        <h1>JHON CLUIE C. VILLANUEVA</h1>
+
+        <h2>PORTFOLIO</h2>
+
+        <p class="introduction">
+            Welcome to my personal portfolio!
+
+            This website showcases the results of my
+            Quizzes, Performance Tasks,
+            and Exams.
+
+            Explore my works and achievements throughout
+            my learning journey.
+        </p>
+
+        <h3 class="explore">EXPLORE MY WORKS</h3>
+
+        <!-- NAVIGATION BUTTONS -->
+
+        <div class="navigation">
+
+            <a href="file:///C:/Program%20Files/Notepad++/HTMLL.html#quizzes" class="nav-button">
+                QUIZZES
+            </a>
+
+            <a href="file:///C:/Program%20Files/Notepad++/HTMLL.html#exams" class="nav-button">
+                EXAMS
+            </a>
+
+            <a href="file:///C:/Program%20Files/Notepad++/HTMLL.html#performance" class="nav-button">
+                PERFORMANCE TASKS
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================================= -->
+<!-- CONTENT PAGES -->
+<!-- ================================= -->
+
+<section id="content-page" class="page">
+
+    <header>
+
+        <h1>MY PERSONAL PORTFOLIO</h1>
+
+        <h2 id="page-title">PERFORMANCE TASKS</h2>
+
+        <p id="page-description">View my projects and performance tasks.</p>
+
+    </header>
+
+
+    <main class="container">
+
+        <!-- ADD ACTIVITY BUTTON -->
+
+        <button id="add-button" class="add-button">
+            + ADD ACTIVITY
+        </button>
+
+
+        <!-- ADD ACTIVITY FORM -->
+
+        <form id="activity-form" class="activity-form hidden">
+
+            <h2>ADD NEW ACTIVITY</h2>
+
+            <label for="activity-title">
+                Activity Title
+            </label>
+
+            <input type="text" id="activity-title" placeholder="Enter activity title" required="">
+
+
+            <label for="activity-description">
+                Description
+            </label>
+
+            <textarea id="activity-description" placeholder="Enter activity description" required=""></textarea>
+
+
+            <label for="activity-image">
+                Upload Picture
+            </label>
+
+            <input type="file" id="activity-image" accept="image/*">
+
+
+            <label for="activity-link">
+                Activity Link
+            </label>
+
+            <input type="url" id="activity-link" placeholder="https://example.com" required="">
+
+
+            <div class="form-buttons">
+
+                <button type="submit" class="save-button">
+                    SAVE ACTIVITY
+                </button>
+
+                <button type="button" id="cancel-button" class="cancel-button">
+                    CANCEL
+                </button>
+
+            </div>
+
+        </form>
+
+
+        <!-- ACTIVITY CARDS APPEAR HERE -->
+
+        <div id="activity-list" class="activity-grid"><div class="activity-card"><div class="no-image">NO IMAGE UPLOADED</div><h2>Mini Capstone:</h2><p></p><a class="view-button" href="https://drive.google.com/file/d/1i17waaheEopYukMMSC2UKzGvGD1xr2-K/view?usp=drive_link" target="_blank" rel="noopener noreferrer">VIEW PROJECT</a><button class="delete-button">DELETE</button></div><div class="activity-card"><div class="no-image">NO IMAGE UPLOADED</div><h2>Work Station:</h2><p></p><a class="view-button" href="https://drive.google.com/file/d/1LzfXplw-jJ9dCgFnRei3JrmK7e3s3h6_/view?usp=sharing" target="_blank" rel="noopener noreferrer">VIEW PROJECT</a><button class="delete-button">DELETE</button></div><div class="activity-card"><div class="no-image">NO IMAGE UPLOADED</div><h2>Topology:</h2><p>Activity</p><a class="view-button" href="https://drive.google.com/file/d/1nUK1hGxq2EXsRTOTo0X-LIL0zxsDla4k/view?usp=sharing" target="_blank" rel="noopener noreferrer">VIEW PROJECT</a><button class="delete-button">DELETE</button></div></div>
+
+
+        <!-- EMPTY MESSAGE -->
+
+        <p id="empty-message" class="empty-message hidden">
+            No activities added yet.
+            Click the Add Activity button to add your first entry.
+        </p>
+
+
+        <!-- BACK TO HOME -->
+
+        <a href="file:///C:/Program%20Files/Notepad++/HTMLL.html#home" class="back-button">
+            ← BACK TO HOME
+        </a>
+
+    </main>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+    © 2026 JHON CLUIE C. VILLANUEVA
+    | MY PERSONAL PORTFOLIO
+</footer>
+
+
+<!-- ================================= -->
+<!-- JAVASCRIPT -->
+<!-- ================================= -->
+
+<script>
+
+// PAGE INFORMATION
+
+const pageInformation = {
+
+    quizzes: {
+        title: "QUIZZES",
+        description: "View my quiz results and outputs."
+    },
+
+    exams: {
+        title: "EXAMS",
+        description: "View my examination results."
+    },
+
+    activities: {
+        title: "ACTIVITIES",
+        description: "View my classroom activities."
+    },
+
+    performance: {
+        title: "PERFORMANCE TASKS",
+        description: "View my projects and performance tasks."
+    }
+
+};
+
+
+// GET HTML ELEMENTS
+
+const homePage = document.getElementById("home");
+
+const contentPage = document.getElementById("content-page");
+
+const pageTitle = document.getElementById("page-title");
+
+const pageDescription = document.getElementById("page-description");
+
+const addButton = document.getElementById("add-button");
+
+const activityForm = document.getElementById("activity-form");
+
+const activityList = document.getElementById("activity-list");
+
+const emptyMessage = document.getElementById("empty-message");
+
+const cancelButton = document.getElementById("cancel-button");
+
+
+// FORM INPUTS
+
+const titleInput = document.getElementById("activity-title");
+
+const descriptionInput = document.getElementById("activity-description");
+
+const imageInput = document.getElementById("activity-image");
+
+const linkInput = document.getElementById("activity-link");
+
+
+// CURRENT PAGE
+
+let currentPage = "home";
+
+
+// LOCAL STORAGE KEY
+
+const STORAGE_KEY = "johnPortfolioActivities";
+
+
+// LOAD SAVED ACTIVITIES
+
+function getActivities() {
+
+    try {
+
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+
+    } catch (error) {
+
+        alert("There was a problem loading saved activities.");
+
+        return {};
+
+    }
+
+}
+
+
+// SAVE ACTIVITIES
+
+function saveActivities(data) {
+
+    try {
+
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(data)
+        );
+
+        return true;
+
+    } catch (error) {
+
+        alert(
+            "Unable to save your activity. Your browser storage " +
+            "may be full. Please use a smaller image."
+        );
+
+        return false;
+
+    }
+
+}
+
+
+// CHANGE PAGE
+
+function showPage() {
+
+    const page = location.hash.replace("#", "") || "home";
+
+    if (page === "home" || !pageInformation[page]) {
+
+        currentPage = "home";
+
+        homePage.classList.remove("hidden");
+
+        contentPage.classList.add("hidden");
+
+        activityForm.classList.add("hidden");
+
+        return;
+
+    }
+
+    currentPage = page;
+
+    homePage.classList.add("hidden");
+
+    contentPage.classList.remove("hidden");
+
+    pageTitle.textContent = pageInformation[page].title;
+
+    pageDescription.textContent =
+        pageInformation[page].description;
+
+    activityForm.classList.add("hidden");
+
+    displayActivities();
+
+}
+
+
+// LISTEN FOR PAGE CHANGES
+
+window.addEventListener("hashchange", showPage);
+
+
+// INITIAL PAGE
+
+showPage();
+
+
+// OPEN ADD ACTIVITY FORM
+
+addButton.addEventListener("click", function() {
+
+    activityForm.classList.toggle("hidden");
+
+});
+
+
+// CANCEL BUTTON
+
+cancelButton.addEventListener("click", function() {
+
+    activityForm.reset();
+
+    activityForm.classList.add("hidden");
+
+});
+
+
+// ADD NEW ACTIVITY
+
+activityForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const title = titleInput.value.trim();
+
+    const description = descriptionInput.value.trim();
+
+    const link = linkInput.value.trim();
+
+
+    if (!title || !description || !link) {
+
+        alert("Please complete all required fields.");
+
+        return;
+
+    }
+
+
+    // VALIDATE LINK
+
+    let validLink;
+
+    try {
+
+        validLink = new URL(link);
+
+        if (
+            validLink.protocol !== "https:" &&
+            validLink.protocol !== "http:"
+        ) {
+            throw new Error("Invalid link");
+        }
+
+    } catch (error) {
+
+        alert("Please enter a valid website link.");
+
+        return;
+
+    }
+
+
+    // GET IMAGE
+
+    const imageFile = imageInput.files[0];
+
+
+    if (imageFile && !imageFile.type.startsWith("image/")) {
+
+        alert("Please select a valid image.");
+
+        return;
+
+    }
+
+
+    // SAVE ACTIVITY
+
+    function saveNewActivity(imageData) {
+
+        const activities = getActivities();
+
+        if (!activities[currentPage]) {
+
+            activities[currentPage] = [];
+
+        }
+
+
+        const newActivity = {
+
+            id: Date.now().toString() +
+                Math.random().toString(36).slice(2),
+
+            title: title,
+
+            description: description,
+
+            image: imageData || "",
+
+            link: validLink.href
+
+        };
+
+
+        activities[currentPage].push(newActivity);
+
+
+        if (saveActivities(activities)) {
+
+            activityForm.reset();
+
+            activityForm.classList.add("hidden");
+
+            displayActivities();
+
+            alert("Activity successfully added!");
+
+        }
+
+    }
+
+
+    // UPLOAD AND READ IMAGE
+
+    if (imageFile) {
+
+        // Limit image size to 1 MB
+
+        if (imageFile.size > 1024 * 1024) {
+
+            alert(
+                "Please choose an image smaller than 1 MB."
+            );
+
+            return;
+
+        }
+
+
+        const reader = new FileReader();
+
+        reader.onload = function() {
+
+            saveNewActivity(reader.result);
+
+        };
+
+        reader.onerror = function() {
+
+            alert("Unable to upload picture.");
+
+        };
+
+        reader.readAsDataURL(imageFile);
+
+    } else {
+
+        saveNewActivity("");
+
+    }
+
+});
+
+
+// DISPLAY ACTIVITIES
+
+function displayActivities() {
+
+    const activities = getActivities();
+
+    const currentActivities = activities[currentPage] || [];
+
+    activityList.innerHTML = "";
+
+
+    // CHECK IF EMPTY
+
+    if (currentActivities.length === 0) {
+
+        emptyMessage.classList.remove("hidden");
+
+        return;
+
+    }
+
+    emptyMessage.classList.add("hidden");
+
+
+    // CREATE CARDS
+
+    currentActivities.forEach(function(activity) {
+
+        const card = document.createElement("div");
+
+        card.className = "activity-card";
+
+
+        // DISPLAY IMAGE
+
+        if (activity.image) {
+
+            const img = document.createElement("img");
+
+            img.src = activity.image;
+
+            img.alt = activity.title;
+
+            card.appendChild(img);
+
+        } else {
+
+            const noImage = document.createElement("div");
+
+            noImage.className = "no-image";
+
+            noImage.textContent = "NO IMAGE UPLOADED";
+
+            card.appendChild(noImage);
+
+        }
+
+
+        // DISPLAY TITLE
+
+        const title = document.createElement("h2");
+
+        title.textContent = activity.title;
+
+        card.appendChild(title);
+
+
+        // DISPLAY DESCRIPTION
+
+        const description = document.createElement("p");
+
+        description.textContent = activity.description;
+
+        card.appendChild(description);
+
+
+        // VIEW BUTTON
+
+        const viewButton = document.createElement("a");
+
+        viewButton.className = "view-button";
+
+        viewButton.href = activity.link;
+
+        viewButton.target = "_blank";
+
+        viewButton.rel = "noopener noreferrer";
+
+
+        if (currentPage === "exams") {
+
+            viewButton.textContent = "VIEW EXAM";
+
+        } else if (currentPage === "performance") {
+
+            viewButton.textContent = "VIEW PROJECT";
+
+        } else {
+
+            viewButton.textContent = "VIEW ACTIVITY";
+
+        }
+
+        card.appendChild(viewButton);
+
+
+        // DELETE BUTTON
+
+        const deleteButton = document.createElement("button");
+
+        deleteButton.className = "delete-button";
+
+        deleteButton.textContent = "DELETE";
+
+        deleteButton.addEventListener("click", function() {
+
+            deleteActivity(activity.id);
+
+        });
+
+        card.appendChild(deleteButton);
+
+
+        // ADD CARD TO PAGE
+
+        activityList.appendChild(card);
+
+    });
+
+}
+
+
+// DELETE ACTIVITY
+
+function deleteActivity(id) {
+
+    const confirmDelete = confirm(
+        "Are you sure you want to delete this activity?"
+    );
+
+    if (!confirmDelete) {
+
+        return;
+
+    }
+
+
+    const activities = getActivities();
+
+    activities[currentPage] =
+        (activities[currentPage] || []).filter(function(activity) {
+
+            return activity.id !== id;
+
+        });
+
+
+    if (saveActivities(activities)) {
+
+        displayActivities();
+
+        alert("Activity successfully deleted!");
+
+    }
+
+}
+
+</script>
+
+
+</body></html>
